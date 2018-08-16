@@ -24,6 +24,10 @@ function disable_gutenberg($is_enabled, $post_type) {
 		
 	}
 	
+	if (disable_gutenberg_disable_templates()) return false;
+	
+	if (disable_gutenberg_disable_ids()) return false;
+	
 	return $is_enabled;
 	
 }
@@ -62,8 +66,6 @@ function disable_gutenberg_get_user_roles() {
 }
 
 function disable_gutenberg_get_enabled_user_roles() {
-	
-	global $post;
 	
 	$options = disable_gutenberg_get_options();
 	
@@ -106,8 +108,6 @@ function disable_gutenberg_get_post_types() {
 
 function disable_gutenberg_get_enabled_post_types() {
 	
-	global $post;
-	
 	$options = disable_gutenberg_get_options();
 	
 	$array = array();
@@ -124,6 +124,50 @@ function disable_gutenberg_get_enabled_post_types() {
 	
 }
 
+function disable_gutenberg_disable_templates() {
+	
+	$excluded = array();
+	
+	$template = '';
+	
+	$post_id = isset($_GET['post']) ? intval($_GET['post']) : null;
+	
+	if (is_admin() && !empty($post_id)) {
+		
+		$options = disable_gutenberg_get_options();
+		
+		$excluded = isset($options['templates']) ? $options['templates'] : null;
+		
+		$excluded = array_map('trim', explode(',', $excluded));
+		
+		$template = get_page_template_slug($post_id);
+		
+	}
+	
+	return in_array($template, $excluded);
+	
+}
+
+function disable_gutenberg_disable_ids() {
+	
+	$excluded = array();
+	
+	$post_id = isset($_GET['post']) ? intval($_GET['post']) : null;
+	
+	if (is_admin() && !empty($post_id)) {
+		
+		$options = disable_gutenberg_get_options();
+		
+		$excluded = isset($options['post-ids']) ? $options['post-ids'] : null;
+		
+		$excluded = array_map('trim', explode(',', $excluded));
+		
+	}
+	
+	return in_array($post_id, $excluded);
+	
+}
+
 function disable_gutenberg_disable_nag() {
 	
 	$options = disable_gutenberg_get_options();
@@ -134,12 +178,14 @@ function disable_gutenberg_disable_nag() {
 	
 }
 
-function disable_gutenberg_menu_item() {
+function disable_gutenberg_menu_items() {
 	
 	$options = disable_gutenberg_get_options();
 	
-	$hide_menu = (isset($options['hide-menu']) && !empty($options['hide-menu'])) ? true : false;
+	$hide_plugin    = (isset($options['hide-menu']) && !empty($options['hide-menu'])) ? true : false;
+	$hide_gutenberg = (isset($options['hide-gut'])  && !empty($options['hide-gut']))  ? true : false;
 	
-	if ($hide_menu) remove_submenu_page('options-general.php', 'disable-gutenberg');
+	if ($hide_plugin)    remove_submenu_page('options-general.php', 'disable-gutenberg');
+	if ($hide_gutenberg) remove_menu_page('gutenberg');
 	
 }

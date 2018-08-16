@@ -6,6 +6,8 @@ function disable_gutenberg_enqueue_resources_admin() {
 	
 	$screen = get_current_screen();
 	
+	if (!is_object($screen)) $screen = new stdClass();
+	
 	if (!property_exists($screen, 'id')) return;
 	
 	if ($screen->id === 'settings_page_disable-gutenberg') {

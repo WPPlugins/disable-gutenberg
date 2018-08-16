@@ -6,12 +6,12 @@
 	Tags: gutenberg, disable, post types, g7g
 	Author: Jeff Starr
 	Author URI: https://plugin-planet.com/
-	Donate link: https://m0n.co/donate
+	Donate link: https://monzillamedia.com/donate.html
 	Contributors: specialk
 	Requires at least: 4.5
-	Tested up to: 4.9
-	Stable tag: 1.1
-	Version: 1.1
+	Tested up to: 4.9.8
+	Stable tag: 1.2
+	Version: 1.2
 	Requires PHP: 5.2
 	Text Domain: disable-gutenberg
 	Domain Path: /languages
@@ -60,13 +60,13 @@ if (!class_exists('DisableGutenberg')) {
 			
 			add_filter('gutenberg_can_edit_post_type', 'disable_gutenberg', 10, 2);
 			add_filter('admin_init',                   'disable_gutenberg_disable_nag');
-			add_action('admin_menu',                   'disable_gutenberg_menu_item', 999);
+			add_action('admin_menu',                   'disable_gutenberg_menu_items', 999);
 			
-		} 
+		}
 		
 		function constants() {
 			
-			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.1');
+			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.2');
 			if (!defined('DISABLE_GUTENBERG_REQUIRE')) define('DISABLE_GUTENBERG_REQUIRE', '4.5');
 			if (!defined('DISABLE_GUTENBERG_AUTHOR'))  define('DISABLE_GUTENBERG_AUTHOR',  'Jeff Starr');
 			if (!defined('DISABLE_GUTENBERG_NAME'))    define('DISABLE_GUTENBERG_NAME',    __('Disable Gutenberg', 'disable-gutenberg'));
@@ -79,6 +79,8 @@ if (!class_exists('DisableGutenberg')) {
 		}
 		
 		function includes() {
+			
+			require_once DISABLE_GUTENBERG_DIR .'inc/classic-editor.php';
 			
 			if (is_admin()) {
 				
@@ -99,6 +101,9 @@ if (!class_exists('DisableGutenberg')) {
 				'disable-all' => 1,
 				'disable-nag' => 1,
 				'hide-menu'   => 0,
+				'hide-gut'    => 0,
+				'templates'   => '',
+				'post-ids'    => '',
 				
 			);
 			
@@ -148,7 +153,7 @@ if (!class_exists('DisableGutenberg')) {
 				$rate_title = esc_attr__('Click here to rate and review this plugin on WordPress.org', 'disable-gutenberg');
 				$rate_text  = esc_html__('Rate this plugin', 'disable-gutenberg') .'&nbsp;&raquo;';
 				
-				$links[] = '<a target="_blank" href="'. $rate_href .'" title="'. $rate_title .'">'. $rate_text .'</a>';
+				$links[] = '<a target="_blank" rel="noopener noreferrer" href="'. $rate_href .'" title="'. $rate_title .'">'. $rate_text .'</a>';
 				
 			}
 			

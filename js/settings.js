@@ -24,9 +24,9 @@ jQuery(document).ready(function($){
 	var disable_g7g_el = 'table.form-table input[name="disable_gutenberg_options[disable-all]"]';
 	var disable_g7g_go = $(disable_g7g_el +':checked').val();
 	
-	var disable_g7g_title = $('.wrap h2').slice(1,3);
+	var disable_g7g_title = $('.wrap h2').slice(1,5);
 	var disable_g7g_text  = $('.wrap p').not('.g7g-display').not('.submit');
-	var disable_g7g_table = $('.wrap table').slice(1,3);
+	var disable_g7g_table = $('.wrap table').slice(1,5);
 	
 	if (disable_g7g_go) {
 		disable_g7g_title.hide();
