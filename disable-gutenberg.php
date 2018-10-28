@@ -2,16 +2,16 @@
 /*
 	Plugin Name: Disable Gutenberg
 	Plugin URI: https://perishablepress.com/disable-gutenberg/
-	Description: Completely disable Gutenberg Editor sitewide or for specific post types.
+	Description: Disables Gutenberg and restores the Classic Editor and original Edit Post screen. Provides options to enable on specific post types, user roles, and more.
 	Tags: gutenberg, disable, post types, g7g
 	Author: Jeff Starr
 	Author URI: https://plugin-planet.com/
 	Donate link: https://monzillamedia.com/donate.html
 	Contributors: specialk
 	Requires at least: 4.5
-	Tested up to: 4.9.8
-	Stable tag: 1.2
-	Version: 1.2
+	Tested up to: 5.0
+	Stable tag: 1.3
+	Version: 1.3
 	Requires PHP: 5.2
 	Text Domain: disable-gutenberg
 	Domain Path: /languages
@@ -51,22 +51,29 @@ if (!class_exists('DisableGutenberg')) {
 			add_filter('plugin_action_links', array($this, 'action_links'), 10, 2);
 			add_filter('plugin_row_meta',     array($this, 'plugin_links'), 10, 2);
 			
-			add_action('admin_enqueue_scripts', 'disable_gutenberg_enqueue_resources_admin');
-			add_action('admin_print_scripts',   'disable_gutenberg_print_js_vars_admin');
-			add_action('admin_notices',         'disable_gutenberg_admin_notice');
-			add_action('admin_init',            'disable_gutenberg_register_settings');
-			add_action('admin_init',            'disable_gutenberg_reset_options');
-			add_action('admin_menu',            'disable_gutenberg_menu_pages');
+			add_filter('page_row_actions',       'disable_gutenberg_page_row_actions', 15, 2);
+			add_filter('post_row_actions',       'disable_gutenberg_page_row_actions', 15, 2);
+			add_filter('get_edit_post_link',     'disable_gutenberg_get_edit_post_link');
+			add_filter('redirect_post_location', 'disable_gutenberg_redirect_post_location');
+			add_action('edit_form_top',          'disable_gutenberg_edit_form_top');
 			
-			add_filter('gutenberg_can_edit_post_type', 'disable_gutenberg', 10, 2);
-			add_filter('admin_init',                   'disable_gutenberg_disable_nag');
-			add_action('admin_menu',                   'disable_gutenberg_menu_items', 999);
+			add_action('admin_enqueue_scripts',  'disable_gutenberg_enqueue_resources_admin');
+			add_action('admin_print_scripts',    'disable_gutenberg_print_js_vars_admin');
+			add_action('admin_notices',          'disable_gutenberg_admin_notice');
+			add_action('admin_init',             'disable_gutenberg_register_settings');
+			add_action('admin_init',             'disable_gutenberg_reset_options');
+			add_action('admin_menu',             'disable_gutenberg_menu_pages');
+			add_action('admin_menu',             'disable_gutenberg_add_submenus');
+			add_action('admin_menu',             'disable_gutenberg_menu_items', 999);
+			add_filter('admin_init',             'disable_gutenberg_disable_nag');
+			
+			add_filter('use_block_editor_for_post_type', 'disable_gutenberg_init', 10, 2);
 			
 		}
 		
 		function constants() {
 			
-			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.2');
+			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.3');
 			if (!defined('DISABLE_GUTENBERG_REQUIRE')) define('DISABLE_GUTENBERG_REQUIRE', '4.5');
 			if (!defined('DISABLE_GUTENBERG_AUTHOR'))  define('DISABLE_GUTENBERG_AUTHOR',  'Jeff Starr');
 			if (!defined('DISABLE_GUTENBERG_NAME'))    define('DISABLE_GUTENBERG_NAME',    __('Disable Gutenberg', 'disable-gutenberg'));

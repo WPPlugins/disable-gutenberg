@@ -1,39 +1,26 @@
 <?php // Classic Editor
 
+// NOTE: Removes same actions/filters as Classic Editor plugin
+
 if (!defined('ABSPATH')) exit;
 
-function disable_gutenberg_is_gutenberg_active() {
-	
-	if (
-		in_array('gutenberg/gutenberg.php', (array) get_option('active_plugins')) || 
-		(is_multisite() && array_key_exists('gutenberg/gutenberg.php', (array) get_site_option('active_sitewide_plugins'))) || 
-		has_filter('load-post.php', 'gutenberg_intercept_edit_post') || 
-		has_filter('replace_editor', 'gutenberg_init')
-	) {
-		
-		return true;
-		
-	}
-	
-	return false;
-	
-}
-
-function disable_gutenberg_init_actions() {
-	
-	if (!disable_gutenberg_is_gutenberg_active()) return;
-	
-	// Gutenberg plugin: remove the "Classic editor" row actions
-	remove_action('admin_init', 'gutenberg_add_edit_link_filters');
+function disable_gutenberg_remove() {
 	
 	// gutenberg.php
 	remove_action('admin_menu', 'gutenberg_menu');
+	remove_action('admin_notices', 'gutenberg_build_files_notice');
 	remove_action('admin_notices', 'gutenberg_wordpress_version_notice');
 	remove_action('admin_init', 'gutenberg_redirect_demo');
+	remove_action('admin_init', 'gutenberg_add_edit_link_filters');
 	remove_action('admin_print_scripts-edit.php', 'gutenberg_replace_default_add_new_button');
 	
 	remove_filter('replace_editor', 'gutenberg_init');
+	remove_filter('body_class', 'gutenberg_add_responsive_body_class');
 	remove_filter('admin_url', 'gutenberg_modify_add_new_button_url');
+	
+	// Keep
+	// remove_filter('wp_kses_allowed_html', 'gutenberg_kses_allowedtags', 10, 2); // not needed in 5.0
+	// remove_filter('bulk_actions-edit-wp_block', 'gutenberg_block_bulk_actions');
 	
 	// lib/client-assets.php
 	remove_action('wp_enqueue_scripts', 'gutenberg_register_scripts_and_styles', 5);
@@ -43,30 +30,25 @@ function disable_gutenberg_init_actions() {
 	
 	// lib/compat.php
 	remove_filter('wp_refresh_nonces', 'gutenberg_add_rest_nonce_to_heartbeat_response_headers');
-	
+
 	// lib/plugin-compat.php
 	remove_filter('rest_pre_insert_post', 'gutenberg_remove_wpcom_markdown_support');
 	
 	// lib/register.php
-	remove_action('plugins_loaded', 'gutenberg_trick_plugins_into_registering_meta_boxes');
 	remove_action('edit_form_top', 'gutenberg_remember_classic_editor_when_saving_posts');
-	
+
 	remove_filter('redirect_post_location', 'gutenberg_redirect_to_classic_editor_when_saving_posts');
 	remove_filter('get_edit_post_link', 'gutenberg_revisions_link_to_editor');
 	remove_filter('wp_prepare_revision_for_js', 'gutenberg_revisions_restore');
 	remove_filter('display_post_states', 'gutenberg_add_gutenberg_post_state');
-	
+
 	// lib/rest-api.php
 	remove_action('rest_api_init', 'gutenberg_register_rest_routes');
 	remove_action('rest_api_init', 'gutenberg_add_taxonomy_visibility_field');
-	
+
 	remove_filter('rest_request_after_callbacks', 'gutenberg_filter_oembed_result');
 	remove_filter('registered_post_type', 'gutenberg_register_post_prepare_functions');
-	remove_filter('registered_taxonomy', 'gutenberg_register_taxonomy_prepare_functions');
-	remove_filter('rest_index', 'gutenberg_ensure_wp_json_has_theme_supports');
-	remove_filter('rest_request_before_callbacks', 'gutenberg_handle_early_callback_checks');
-	remove_filter('rest_user_collection_params', 'gutenberg_filter_user_collection_parameters');
-	remove_filter('rest_request_after_callbacks', 'gutenberg_filter_request_after_callbacks');
+	remove_filter('register_post_type_args', 'gutenberg_filter_post_type_labels');
 	
 	// lib/meta-box-partial-page.php
 	remove_action('do_meta_boxes', 'gutenberg_meta_box_save', 1000);
@@ -74,12 +56,16 @@ function disable_gutenberg_init_actions() {
 	remove_action('submitpage_box', 'gutenberg_intercept_meta_box_render');
 	remove_action('edit_page_form', 'gutenberg_intercept_meta_box_render');
 	remove_action('edit_form_advanced', 'gutenberg_intercept_meta_box_render');
-	
+
 	remove_filter('redirect_post_location', 'gutenberg_meta_box_save_redirect');
 	remove_filter('filter_gutenberg_meta_boxes', 'gutenberg_filter_meta_boxes');
 	
-	// Keep
+	// add_filter('replace_editor', 'disable_gutenberg_replace');
+
+	// lib/compat.php
+	remove_action('admin_enqueue_scripts', 'gutenberg_check_if_classic_needs_warning_about_blocks');
 	
+	// Keep
 	// lib/blocks.php
 	// remove_filter('the_content', 'do_blocks', 9);
 	
@@ -91,8 +77,6 @@ function disable_gutenberg_init_actions() {
 	// remove_filter('the_content', 'gutenberg_wpautop', 8);
 	
 	// remove_action('init', 'gutenberg_register_post_types');
-	
-	add_filter('replace_editor', 'disable_gutenberg_replace');
 	
 }
 
