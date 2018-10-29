@@ -10,8 +10,8 @@ Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.5
 Tested up to: 5.0
-Stable tag: 1.3
-Version: 1.3
+Stable tag: 1.3.1
+Version: 1.3.1
 Requires PHP: 5.2
 Text Domain: disable-gutenberg
 Domain Path: /languages
@@ -41,8 +41,6 @@ The Disable Gutenberg plugin restores the classic (original) WordPress editor an
 * Disable Gutenberg admin notice (nag)
 * Option to hide the plugin menu item
 * Option to hide the Gutenberg plugin menu item (settings link)
-* NEW! Adds WP menu item: "Add New (Classic)"
-* NEW! Adds post link to "Edit (Classic)"
 
 > Works same way as Classic Editor plugin, but can do a LOT more!
 > Lightweight and super fast, built with the WP API :)
@@ -192,6 +190,12 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 
 == Changelog ==
+
+**1.3.1 (2018/10/29)**
+
+* Rolls back new "Edit Classic" feature introduced in 1.3
+* Further tests on WP 5.0 beta
+
 
 **1.3 (2018/10/27)**
 

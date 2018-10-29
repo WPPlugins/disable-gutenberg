@@ -276,7 +276,10 @@ function disable_gutenberg_post_or_page() {
 	
 }
 
+
+
 // THANKS to Classic Editor for next several functions
+// NOTE: these functions are disabled until further notice
 
 function disable_gutenberg_add_submenus() {
 	
