@@ -2,30 +2,30 @@
 
 Plugin Name: Disable Gutenberg
 Plugin URI: https://perishablepress.com/disable-gutenberg/
-Description: Disables Gutenberg and restores the Classic Editor and original Edit Post screen. Provides options to enable on specific post types, user roles, and more.
-Tags: gutenberg, disable, post types, g7g
+Description: Disables Gutenberg Block Editor and restores the Classic Editor and original Edit Post screen. Provides options to enable on specific post types, user roles, and more.
+Tags: gutenberg, block editor, block-editor, disable, blocks, post types
 Author: Jeff Starr
 Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.5
 Tested up to: 5.0
-Stable tag: 1.3.1
-Version: 1.3.1
+Stable tag: 1.4
+Version: 1.4
 Requires PHP: 5.2
 Text Domain: disable-gutenberg
 Domain Path: /languages
 License: GPL v2 or later
 
-Disable Gutenberg and restore the Classic Editor and original Edit Post screen (TinyMCE, meta boxes, et al). Selectively disable for posts, pages, roles, post types, and theme templates. Hide the Gutenberg nag, menu item, and more.
+Disable Gutenberg Block Editor and restore the Classic Editor and original Edit Post screen (TinyMCE, meta boxes, et al). Selectively disable for posts, pages, roles, post types, and theme templates. Hide the Gutenberg nag, menu item, and more.
 
 
 
 == Description ==
 
-This plugin disables the new Gutenberg Editor and replaces it with the Classic Editor. You can disable Gutenberg completely, or selectively disable for posts, pages, roles, post types, and theme templates. Plus you can hide the Gutenberg nag, menu item, and more!
+This plugin disables the new Gutenberg Editor (aka Block Editor) and replaces it with the Classic Editor. You can disable Gutenberg completely, or selectively disable for posts, pages, roles, post types, and theme templates. Plus you can hide the Gutenberg nag, menu item, and more!
 
-> The all-in-one, COMPLETE solution handling Gutenberg.
+> The all-in-one, COMPLETE solution for handling Gutenberg.
 > Hide ALL traces of Gutenberg and replace with the Classic Editor.
 > Restores the original Edit Post screen (TinyMCE, meta boxes, et al).
 
@@ -41,6 +41,8 @@ The Disable Gutenberg plugin restores the classic (original) WordPress editor an
 * Disable Gutenberg admin notice (nag)
 * Option to hide the plugin menu item
 * Option to hide the Gutenberg plugin menu item (settings link)
+* NEW! Adds WP menu item: "Add New (Classic)"
+* NEW! Adds post link to "Edit (Classic)"
 
 > Works same way as Classic Editor plugin, but can do a LOT more!
 > Lightweight and super fast, built with the WP API :)
@@ -163,6 +165,13 @@ Bottom line: both Disable Gutenberg and Classic Editor plugins are lightweight a
 Because it is being promoted by the Gutenberg developers and the "official" plugin for replacing Gutenberg. That's fine, but understand that Disable Gutenberg functions the same way AND provides way more features and settings. FWIW, I use Disable Gutenberg on my sites Perishable Press, DigWP.com, Plugin Planet, and many others. 100% solid.
 
 
+**Template exclusions not working?**
+
+In order for template exclusions to work, the template must be registered with the page itself. The only way to do this is via the "Edit Page" screen, in the "Page Attributes" meta box. There you will find an option to set the page template. Remember to save your changes.
+
+After assigning some templates, they will be recognized by Disable Gutenberg. So to disable Gutenberg on any registered template, you can add them via the plugin setting, "Disable for Templates". Important: the template name must be written as `page-custom.php`, only using the actual file name of whichever template you want to use.
+
+
 **Got a question?**
 
 Send any questions or feedback via my [contact form](https://perishablepress.com/contact/)
@@ -191,11 +200,17 @@ Links, tweets and likes also appreciated. Thanks! :)
 
 == Changelog ==
 
+**1.4 (2018/11/09)**
+
+* Refactored for changes in Gutenberg plugin
+* Checks for Classic Editor plugin is active
+* Restores "Edit Classic" feature for WP 5.0+
+* Further tests on WP 4.9.8 and 5.0 beta
+
 **1.3.1 (2018/10/29)**
 
 * Rolls back new "Edit Classic" feature introduced in 1.3
 * Further tests on WP 5.0 beta
-
 
 **1.3 (2018/10/27)**
 
@@ -224,7 +239,6 @@ Links, tweets and likes also appreciated. Thanks! :)
 * Adds option to disable "Try Gutenberg" nag (admin notice)
 * Adds option to hide the plugin's menu item
 * Further testing on WP 5.0 (alpha)
-
 
 **1.0 (2018/04/16)**
 

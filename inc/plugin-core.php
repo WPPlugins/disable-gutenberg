@@ -2,47 +2,27 @@
 
 if (!defined('ABSPATH')) exit;
 
-function disable_gutenberg_init($is_enabled, $post_type) {
+function disable_gutenberg_init() {
 	
-	if (disable_gutenberg($is_enabled, $post_type)) {
-		
-		disable_gutenberg_remove();
-		
-		return false;
-		
-	}
-	
-	return $is_enabled;
+	if (disable_gutenberg()) disable_gutenberg_remove();
 	
 }
 
-function disable_gutenberg($is_enabled, $post_type) {
+function disable_gutenberg() {
 	
-	if (!$is_enabled) return false;
+	if (is_plugin_active('classic-editor/classic-editor.php')) return false;
 	
 	if (isset($_GET['classic-editor'])) return true;
 	
-	$options = disable_gutenberg_get_options();
+	if (disable_gutenberg_disable_all()) return true;
 	
-	$disable_all = (isset($options['disable-all']) && !empty($options['disable-all'])) ? true : false;
+	if (disable_gutenberg_disable_user_role()) return true;
 	
-	if ($disable_all) return true;
+	if (disable_gutenberg_disable_post_type()) return true;
 	
-	foreach (disable_gutenberg_get_enabled_post_types() as $type) {
-		
-		if ($post_type === $type) return true;
-		
-	}
+	if (disable_gutenberg_disable_templates()) return true;
 	
-	foreach (disable_gutenberg_get_enabled_user_roles() as $role) {
-		
-		$roles = disable_gutenberg_get_current_user_roles();
-		
-		if (is_array($roles) && in_array($role, $roles)) return true;
-		
-	}
-	
-	if (disable_gutenberg_disable_templates() || disable_gutenberg_disable_ids()) return true;
+	if (disable_gutenberg_disable_ids()) return true;
 	
 	return false;
 	
@@ -63,6 +43,8 @@ function disable_gutenberg_get_current_user_roles($user = null) {
 }
 
 function disable_gutenberg_get_user_roles() {
+	
+	if (!function_exists('get_editable_roles')) require_once ABSPATH .'wp-admin/includes/user.php';
 	
 	$roles = get_editable_roles();
 	
@@ -140,6 +122,74 @@ function disable_gutenberg_get_enabled_post_types() {
 	
 }
 
+function disable_gutenberg_disable_all() {
+	
+	$options = disable_gutenberg_get_options();
+	
+	$disable_all = (isset($options['disable-all']) && !empty($options['disable-all'])) ? true : false;
+	
+	if ($disable_all) return true;
+	
+	return false;
+	
+}
+
+function disable_gutenberg_disable_user_role() {
+	
+	foreach (disable_gutenberg_get_enabled_user_roles() as $role) {
+		
+		$roles = disable_gutenberg_get_current_user_roles();
+		
+		if (is_array($roles) && in_array($role, $roles)) return true;
+		
+	}
+	
+	return false;
+	
+}
+
+function disable_gutenberg_disable_post_type() {
+	
+	global $pagenow, $typenow;
+	
+	$post_type = null;
+	
+	if ($pagenow === 'edit.php') {
+		
+		if (empty($typenow)) $typenow = 'post';
+		
+		$post_type = $typenow;
+		
+	} elseif ($pagenow === 'post.php') {
+		
+		$post_id = isset($_GET['post']) ? $_GET['post'] : null;
+		
+		$post_type = $post_id ? get_post_type($post_id) : null;
+		
+	} elseif ($pagenow === 'post-new.php') {
+		
+		if (empty($typenow)) $typenow = 'post';
+		
+		$post_type = isset($_GET['post_type']) ? $_GET['post_type'] : null;
+		
+		if (empty($post_type)) $post_type = $typenow;
+		
+	}
+	
+	if ($post_type) {
+		
+		foreach (disable_gutenberg_get_enabled_post_types() as $type) {
+			
+			if ($post_type === $type) return true;
+			
+		}
+		
+	}
+	
+	return false;
+	
+}
+
 function disable_gutenberg_disable_templates() {
 	
 	$excluded = array();
@@ -211,208 +261,5 @@ function disable_gutenberg_menu_items() {
 	
 	if ($hide_plugin)    remove_submenu_page('options-general.php', 'disable-gutenberg');
 	if ($hide_gutenberg) remove_menu_page('gutenberg');
-	
-}
-
-function disable_gutenberg_is_gutenberg_active() {
-	
-	$gutenberg = has_filter('replace_editor', 'gutenberg_init') ? true : false;
-	
-	$block_editor = version_compare($GLOBALS['wp_version'], '5.0-beta', '>') ? true : false;
-	
-	if ($gutenberg || $block_editor) return true;
-	
-	return false;
-	
-}
-
-function disable_gutenberg_post_or_page() {
-	
-	global $pagenow;
-	
-	$type = null;
-	
-	if ($pagenow === 'edit.php') {
-		
-		if (!isset($_GET['post_type'])) {
-			
-			$type = 'post'; // posts @ edit.php
-			
-		} elseif (isset($_GET['post_type']) && $_GET['post_type'] === 'page') {
-			
-			$type = 'page'; // pages @ edit.php?post_type=page
-			
-		}
-		
-	} elseif ($pagenow === 'post.php' && isset($_GET['post'])) {
-		
-		$post_type = get_post_type($_GET['post']);
-		
-		if ($post_type === 'post') {
-			
-			$type = 'post'; // post.php?post=1&action=edit
-			  
-		} elseif ($post_type === 'page') {
-			
-			$type = 'page'; // post.php?post=1&action=edit
-			  
-		}
-		
-	} elseif ($pagenow === 'post-new.php') {
-		
-		if (!isset($_GET['post_type'])) {
-			
-			$type = 'post'; // post-new.php
-			
-		} elseif (isset($_GET['post_type']) && $_GET['post_type'] === 'page') {
-			
-			$type = 'page'; // post-new.php?post_type=page
-			
-		}
-		
-	} 
-	
-	return $type;
-	
-}
-
-
-
-// THANKS to Classic Editor for next several functions
-// NOTE: these functions are disabled until further notice
-
-function disable_gutenberg_add_submenus() {
-	
-	$post_type = disable_gutenberg_post_or_page();
-	
-	$is_active = disable_gutenberg_is_gutenberg_active();
-	
-	$disable = ($post_type) ? disable_gutenberg($is_active, $post_type) : false;
-	
-	if ($disable && version_compare(get_bloginfo('version'), '5.0-beta', '>')) return;
-	
-	foreach (get_post_types(array('show_ui' => true)) as $type) {
-		
-		$type_obj = get_post_type_object($type);
-		
-		if (!$type_obj->show_in_menu || !post_type_supports($type, 'editor')) continue;
-		
-		if ($type_obj->show_in_menu === true) {
-			
-			if ('post' === $type) {
-				
-				$parent_slug = 'edit.php';
-				
-			} elseif ('page' === $type) {
-				
-				$parent_slug = 'edit.php?post_type=page';
-				
-			} else {
-				
-				continue;
-				
-			}
-			
-		} else {
-			
-			$parent_slug = $type_obj->show_in_menu;
-			
-		}
-		
-		$item_name = $type_obj->labels->add_new .' '. __('(Classic)', 'disable-gutenberg');
-		
-		add_submenu_page($parent_slug, $type_obj->labels->add_new, $item_name, $type_obj->cap->edit_posts, 'post-new.php?post_type='. $type .'&classic-editor');
-		
-	}
-	
-}
-
-function disable_gutenberg_page_row_actions($actions, $post) {
-	
-	$is_active = disable_gutenberg_is_gutenberg_active();
-	
-	if (disable_gutenberg($is_active, $post->post_type)) return $actions;
-	
-	if (!$is_active || array_key_exists('classic', $actions)) return $actions;
-	
-	if ('trash' === $post->post_status || !post_type_supports($post->post_type, 'editor')) return $actions;
-	
-	$edit_url = get_edit_post_link($post->ID, 'raw');
-	
-	if (!$edit_url) return $actions;
-
-	$edit_url = add_query_arg('classic-editor', '', $edit_url);
-	
-	$title = _draft_or_post_title($post->ID);
-	
-	$edit_action = array(
-		
-		'classic' => sprintf(
-			
-			'<a href="%s" aria-label="%s">%s</a>',
-			
-			esc_url($edit_url),
-			
-			esc_attr(sprintf(
-				
-				__('Edit &#8220;%s&#8221; with Classic Editor', 'disable-gutenberg'),
-				
-				$title
-				
-			)),
-			
-			__('Edit (Classic)', 'disable-gutenberg')
-			
-		),
-		
-	);
-	
-	$edit_offset = array_search('edit', array_keys($actions), true);
-	
-	array_splice($actions, $edit_offset + 1, 0, $edit_action);
-	
-	return $actions;
-	
-}
-
-function disable_gutenberg_get_edit_post_link($url) {
-	
-	global $current_screen;
-	
-	if (!isset($_REQUEST['classic-editor']) && !disable_gutenberg(disable_gutenberg_is_gutenberg_active(), $current_screen->post_type)) return $url;
-	
-	$url = add_query_arg('classic-editor', '', $url);
-	
-	return $url;
-	
-}
-
-function disable_gutenberg_redirect_post_location($location) {
-	
-	global $current_screen;
-	
-	if (!isset($_REQUEST['classic-editor']) && !disable_gutenberg(disable_gutenberg_is_gutenberg_active(), $current_screen->post_type)) return $location;
-	
-	if (isset($_REQUEST['classic-editor']) || (isset($_POST['_wp_http_referer']) && strpos($_POST['_wp_http_referer'], '&classic-editor') !== false)) {
-		
-		$location = add_query_arg('classic-editor', '', $location);
-		
-	}
-	
-	return $location;
-	
-}
-
-function disable_gutenberg_edit_form_top() {
-	
-	global $current_screen;
-	
-	if (!isset($_GET['classic-editor']) && !disable_gutenberg(disable_gutenberg_is_gutenberg_active(), $current_screen->post_type)) return;
-	
-	?>
-	
-	<input type="hidden" name="classic-editor" value="" />
-	
-	<?php
 	
 }
