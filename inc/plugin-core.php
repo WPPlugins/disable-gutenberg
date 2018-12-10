@@ -336,7 +336,9 @@ function disable_gutenberg_whitelist_slug($post_id = false) {
 	
 	$post_id = disable_gutenberg_get_post_id($post_id);
 	
-	if (is_admin() && !empty($post_id)) {
+	$status = get_post_status($post_id);
+	
+	if (is_admin() && !empty($post_id) && $status === 'publish') {
 		
 		$post = get_post($post_id);
 		

@@ -10,8 +10,8 @@ Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.9
 Tested up to: 5.0
-Stable tag: 1.5
-Version: 1.5
+Stable tag: 1.5.1
+Version: 1.5.1
 Requires PHP: 5.2.4
 Text Domain: disable-gutenberg
 Domain Path: /languages
@@ -260,8 +260,12 @@ Version 1.5 brings some great new features and improvements. Note that better Mu
 
 Cheers and Happy Holidays to all! :)
 
+**1.5.1 (2018/12/10)**
 
-**1.5 (2018/12/12)**
+* Fixes possible false negative with whitelist settings
+* Tests on WordPress 5.0
+
+**1.5 (2018/12/10)**
 
 * Increases minimum required WP version to 4.9
 * Increases minimum required PHP version to 5.2.4

@@ -10,8 +10,8 @@
 	Contributors: specialk
 	Requires at least: 4.9
 	Tested up to: 5.0
-	Stable tag: 1.5
-	Version: 1.5
+	Stable tag: 1.5.1
+	Version: 1.5.1
 	Requires PHP: 5.2.4
 	Text Domain: disable-gutenberg
 	Domain Path: /languages
@@ -67,7 +67,7 @@ if (!class_exists('DisableGutenberg')) {
 		
 		function constants() {
 			
-			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.5');
+			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.5.1');
 			if (!defined('DISABLE_GUTENBERG_REQUIRE')) define('DISABLE_GUTENBERG_REQUIRE', '4.9');
 			if (!defined('DISABLE_GUTENBERG_AUTHOR'))  define('DISABLE_GUTENBERG_AUTHOR',  'Jeff Starr');
 			if (!defined('DISABLE_GUTENBERG_NAME'))    define('DISABLE_GUTENBERG_NAME',    __('Disable Gutenberg', 'disable-gutenberg'));
