@@ -10,8 +10,8 @@ Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.9
 Tested up to: 5.0
-Stable tag: 1.5.1
-Version: 1.5.1
+Stable tag: 1.5.2
+Version: 1.5.2
 Requires PHP: 5.2.4
 Text Domain: disable-gutenberg
 Domain Path: /languages
@@ -54,6 +54,7 @@ Just activate and done! The default plugin settings are configured to hide all t
 * NEW! Option to enable Custom Fields Meta Box for ACF
 * NEW! Choose which editor to use for each post
 * NEW! Whitelist any post title, slug, or ID
+* NEW! Option to disables frontend Gutenberg stylesheet
 
 > Works same way as Classic Editor plugin, but can do a LOT more!
 > Lightweight and super fast, built with the WP API :)
@@ -259,6 +260,13 @@ Thank you to everyone for using Disable Gutenberg and for all the [awesome 5-sta
 Version 1.5 brings some great new features and improvements. Note that better Multisite support is being developed for a future release. If you have any feedback or suggestions to make this plugin the absolute best it can be, and/or would like to help with development, please reach me via my [contact form](https://perishablepress.com/contact/) at Perishable Press. 
 
 Cheers and Happy Holidays to all! :)
+
+
+**1.5.2 (2018/12/11)**
+
+* Changes default option for the menu and edit links
+* Adds option to disable frontend Gutenberg styles
+* Updates default translation template
 
 **1.5.1 (2018/12/10)**
 

@@ -8,7 +8,7 @@ function disable_gutenberg_add_submenus() {
 	
 	if (disable_gutenberg()) return;
 	
-	if (disable_gutenberg_disable_features()) return;
+	if (!disable_gutenberg_enable_features()) return;
 	
 	$types = array();
 	
@@ -59,7 +59,7 @@ add_action('admin_menu', 'disable_gutenberg_add_submenus');
 
 function disable_gutenberg_page_row_actions($actions, $post) {
 	
-	if (disable_gutenberg_disable_features()) return $actions;
+	if (!disable_gutenberg_enable_features()) return $actions;
 	
 	if (disable_gutenberg_whitelist($post->ID)) return $actions;
 	
@@ -69,41 +69,41 @@ function disable_gutenberg_page_row_actions($actions, $post) {
 	
 	if ('trash' === $post->post_status || !post_type_supports($post->post_type, 'editor')) return $actions;
 	
+	$title = _draft_or_post_title($post->ID);
+	
 	$edit_url = get_edit_post_link($post->ID, 'raw');
 	
 	if (!$edit_url) return $actions;
 	
-	$title = _draft_or_post_title($post->ID);
+	$url = remove_query_arg(array('block-editor', 'classic-editor'), $edit_url);
 	
-	if ($post->ID && disable_gutenberg($post->ID)) {
-		
-		$url = remove_query_arg('classic-editor', $edit_url);
-		
-		$url = add_query_arg('block-editor', '', $url);
-		
-		$text = __('Block Editor', 'disable-gutenberg');
-		
-		$label = sprintf(__('Edit &#8220;%s&#8221; in the Block Editor', 'disable-gutenberg'), $title);
-		
-		$edit_action = sprintf('<a href="%s" aria-label="%s" title="%s">%s</a>', esc_url($url), esc_attr($label), esc_attr($label), $text);
-		
-	} else {
-		
-		$url = remove_query_arg('block-editor', $edit_url);
-		
-		$url = add_query_arg('classic-editor', '', $url);
-		
-		$text = __('Classic Editor', 'disable-gutenberg');
-		
-		$label = sprintf(__('Edit &#8220;%s&#8221; in the Classic Editor', 'disable-gutenberg'), $title);
-		
-		$edit_action = sprintf('<a href="%s" aria-label="%s" title="%s">%s</a>', esc_url($url), esc_attr($label), esc_attr($label), $text);
-		
-	}
+	//
+	
+	$block_url = add_query_arg('block-editor', '', $url);
+	
+	$block_text = __('Block Edit', 'disable-gutenberg');
+	
+	$block_label = sprintf(__('Edit &#8220;%s&#8221; in the Block Editor', 'disable-gutenberg'), $title);
+	
+	$block_action = sprintf('<a href="%s" aria-label="%s" title="%s">%s</a>', esc_url($block_url), esc_attr($block_label), esc_attr($block_label), esc_html($block_text));
+	
+	//
+	
+	$classic_url = add_query_arg('classic-editor', '', $url);
+	
+	$classic_text = __('Classic Edit', 'disable-gutenberg');
+	
+	$classic_label = sprintf(__('Edit &#8220;%s&#8221; in the Classic Editor', 'disable-gutenberg'), $title);
+	
+	$classic_action = sprintf('<a href="%s" aria-label="%s" title="%s">%s</a>', esc_url($classic_url), esc_attr($classic_label), esc_attr($classic_label), esc_html($classic_text));
+	
+	//
 	
 	$edit_offset = array_search('edit', array_keys($actions), true);
 	
-	array_splice($actions, $edit_offset, 1, $edit_action);
+	array_splice($actions, $edit_offset, 1, $block_action);
+	
+	array_unshift($actions, $classic_action);
 	
 	return $actions;
 	
@@ -168,12 +168,12 @@ add_action('edit_form_top', 'disable_gutenberg_edit_form_top');
 
 
 
-function disable_gutenberg_disable_features() {
+function disable_gutenberg_enable_features() {
 	
 	$options = disable_gutenberg_get_options();
 	
-	$disable = (isset($options['disable-links']) && !empty($options['disable-links'])) ? true : false;
+	$enable = (isset($options['links-enable']) && !empty($options['links-enable'])) ? true : false;
 	
-	return $disable;
+	return $enable;
 	
 }

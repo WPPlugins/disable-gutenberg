@@ -10,8 +10,8 @@
 	Contributors: specialk
 	Requires at least: 4.9
 	Tested up to: 5.0
-	Stable tag: 1.5.1
-	Version: 1.5.1
+	Stable tag: 1.5.2
+	Version: 1.5.2
 	Requires PHP: 5.2.4
 	Text Domain: disable-gutenberg
 	Domain Path: /languages
@@ -51,8 +51,8 @@ if (!class_exists('DisableGutenberg')) {
 			add_filter('plugin_action_links', array($this, 'action_links'), 10, 2);
 			add_filter('plugin_row_meta',     array($this, 'plugin_links'), 10, 2);
 			
-			add_action('admin_enqueue_scripts', 'disable_gutenberg_enqueue_resources_admin');
-			add_action('admin_print_scripts',   'disable_gutenberg_print_js_vars_admin');
+			add_action('admin_enqueue_scripts', 'disable_gutenberg_admin_enqueue_scripts');
+			add_action('admin_print_scripts',   'disable_gutenberg_admin_print_scripts');
 			add_action('admin_notices',         'disable_gutenberg_admin_notice');
 			add_action('admin_init',            'disable_gutenberg_register_settings');
 			add_action('admin_init',            'disable_gutenberg_reset_options');
@@ -63,11 +63,13 @@ if (!class_exists('DisableGutenberg')) {
 			add_filter('admin_init',            'disable_gutenberg_disable_nag');
 			add_filter('admin_init',            'disable_gutenberg_init');
 			
+			add_filter('wp_enqueue_scripts', 'disable_gutenberg_wp_enqueue_scripts', 100);
+			
 		}
 		
 		function constants() {
 			
-			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.5.1');
+			if (!defined('DISABLE_GUTENBERG_VERSION')) define('DISABLE_GUTENBERG_VERSION', '1.5.2');
 			if (!defined('DISABLE_GUTENBERG_REQUIRE')) define('DISABLE_GUTENBERG_REQUIRE', '4.9');
 			if (!defined('DISABLE_GUTENBERG_AUTHOR'))  define('DISABLE_GUTENBERG_AUTHOR',  'Jeff Starr');
 			if (!defined('DISABLE_GUTENBERG_NAME'))    define('DISABLE_GUTENBERG_NAME',    __('Disable Gutenberg', 'disable-gutenberg'));
@@ -84,7 +86,6 @@ if (!class_exists('DisableGutenberg')) {
 			if (is_admin()) {
 				
 				require_once DISABLE_GUTENBERG_DIR .'inc/classic-editor.php';
-				
 				require_once DISABLE_GUTENBERG_DIR .'inc/plugin-core.php';
 				require_once DISABLE_GUTENBERG_DIR .'inc/resources-enqueue.php';
 				require_once DISABLE_GUTENBERG_DIR .'inc/settings-display.php';
@@ -96,6 +97,10 @@ if (!class_exists('DisableGutenberg')) {
 					require_once DISABLE_GUTENBERG_DIR .'inc/plugin-features.php';
 					
 				}
+				
+			} else {
+				
+				require_once DISABLE_GUTENBERG_DIR .'inc/plugin-frontend.php';
 				
 			}
 			
@@ -112,11 +117,12 @@ if (!class_exists('DisableGutenberg')) {
 				'templates'       => '',
 				'post-ids'        => '',
 				'acf-enable'      => 0,
-				'disable-links'   => 0,
+				'links-enable'    => 0,
 				'whitelist-id'    => '',
 				'whitelist-slug'  => '',
 				'whitelist-title' => '',
 				'whitelist'       => 0,
+				'styles-enable'   => 0,
 				
 			);
 			

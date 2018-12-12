@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Disable Gutenberg\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-10 22:02+0000\n"
+"POT-Creation-Date: 2018-12-12 01:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -15,51 +15,51 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/"
 
 #. Name of the plugin
-#: disable-gutenberg.php:73
+#: disable-gutenberg.php:75
 msgid "Disable Gutenberg"
 msgstr ""
 
-#: disable-gutenberg.php:151
+#: disable-gutenberg.php:157
 msgid "Settings"
 msgstr ""
 
-#: disable-gutenberg.php:166
+#: disable-gutenberg.php:172
 msgid "Plugin Homepage"
 msgstr ""
 
-#: disable-gutenberg.php:167
+#: disable-gutenberg.php:173
 msgid "Homepage"
 msgstr ""
 
-#: disable-gutenberg.php:172
+#: disable-gutenberg.php:178
 msgid "Click here to rate and review this plugin on WordPress.org"
 msgstr ""
 
-#: disable-gutenberg.php:173
+#: disable-gutenberg.php:179
 msgid "Rate this plugin"
 msgstr ""
 
-#: disable-gutenberg.php:195
+#: disable-gutenberg.php:201
 msgid "requires WordPress "
 msgstr ""
 
-#: disable-gutenberg.php:196
+#: disable-gutenberg.php:202
 msgid " or higher, and has been deactivated! "
 msgstr ""
 
-#: disable-gutenberg.php:197
+#: disable-gutenberg.php:203
 msgid "Please return to the"
 msgstr ""
 
-#: disable-gutenberg.php:198
+#: disable-gutenberg.php:204
 msgid "WP Admin Area"
 msgstr ""
 
-#: disable-gutenberg.php:198
+#: disable-gutenberg.php:204
 msgid "to upgrade WordPress and try again."
 msgstr ""
 
-#: disable-gutenberg.php:218 disable-gutenberg.php:224
+#: disable-gutenberg.php:224 disable-gutenberg.php:230
 msgid "Sorry, pal!"
 msgstr ""
 
@@ -132,109 +132,116 @@ msgid "Disable \"Try Gutenberg\" nag"
 msgstr ""
 
 #: inc/settings-register.php:56
-msgid "Whitelist"
+msgid "Enable Frontend"
 msgstr ""
 
 #: inc/settings-register.php:56
+msgid "Enable frontend Gutenberg styles"
+msgstr ""
+
+#: inc/settings-register.php:57
+msgid "Whitelist Options"
+msgstr ""
+
+#: inc/settings-register.php:57
 msgid "Display Whitelist settings"
 msgstr ""
 
-#: inc/settings-register.php:57
+#: inc/settings-register.php:58
 msgid "Plugin Menu Item"
 msgstr ""
 
-#: inc/settings-register.php:57
+#: inc/settings-register.php:58
 msgid "Hide this plugin&rsquo;s menu item"
 msgstr ""
 
-#: inc/settings-register.php:58
+#: inc/settings-register.php:59
 msgid "Gutenberg Menu Item"
 msgstr ""
 
-#: inc/settings-register.php:58
+#: inc/settings-register.php:59
 msgid "Hide Gutenberg plugin&rsquo;s menu item (for WP &lt; 5.0)"
 msgstr ""
 
-#: inc/settings-register.php:59
-msgid "Disable \"Classic\" Links"
-msgstr ""
-
-#: inc/settings-register.php:59
-msgid ""
-"Disable \"Add New (Classic)\" menu link and \"Classic Editor\" edit link"
+#: inc/settings-register.php:60
+msgid "Display Edit Links"
 msgstr ""
 
 #: inc/settings-register.php:60
-msgid "ACF Support"
-msgstr ""
-
-#: inc/settings-register.php:60
-msgid "Enable Custom Fields Meta Box (ACF disables by default),"
-msgstr ""
-
-#: inc/settings-register.php:60
-msgid "learn more"
+msgid "Display \"Add New (Classic)\" menu link and Classic/Block edit links"
 msgstr ""
 
 #: inc/settings-register.php:61
-msgid "Reset Options"
+msgid "ACF Support"
 msgstr ""
 
-#: inc/settings-register.php:61 inc/settings-register.php:225
-msgid "Restore default plugin options"
+#: inc/settings-register.php:61
+msgid "Enable Custom Fields Meta Box (ACF disables by default),"
+msgstr ""
+
+#: inc/settings-register.php:61
+msgid "learn more"
 msgstr ""
 
 #: inc/settings-register.php:62
+msgid "Reset Options"
+msgstr ""
+
+#: inc/settings-register.php:62 inc/settings-register.php:229
+msgid "Restore default plugin options"
+msgstr ""
+
+#: inc/settings-register.php:63
 msgid "Rate Plugin"
 msgstr ""
 
-#: inc/settings-register.php:62 inc/settings-register.php:235
+#: inc/settings-register.php:63 inc/settings-register.php:239
 msgid "Show support with a 5-star rating&nbsp;&raquo;"
 msgstr ""
 
-#: inc/settings-register.php:132
+#: inc/settings-register.php:136
 msgid ""
 "Enable this setting to completely disable Gutenberg (and restore the Classic "
 "Editor). Or, disable this setting to display more options."
 msgstr ""
 
-#: inc/settings-register.php:138
+#: inc/settings-register.php:142
 msgid "Select the user roles for which Gutenberg should be disabled."
 msgstr ""
 
-#: inc/settings-register.php:144
+#: inc/settings-register.php:148
 msgid "Select the post types for which Gutenberg should be disabled."
 msgstr ""
 
-#: inc/settings-register.php:150
+#: inc/settings-register.php:154
 msgid "Select the theme template files for which Gutenberg should be disabled."
 msgstr ""
 
-#: inc/settings-register.php:156
+#: inc/settings-register.php:160
 msgid "Select the post IDs for which Gutenberg should be disabled."
 msgstr ""
 
-#: inc/settings-register.php:162
+#: inc/settings-register.php:166
 msgid ""
 "Select the posts that always should use the Gutenberg Block Editor. Separate "
 "multiple values with commas."
 msgstr ""
 
-#: inc/settings-register.php:168
+#: inc/settings-register.php:172
 msgid "Toggle More Tools"
 msgstr ""
 
-#: inc/settings-register.php:168
+#: inc/settings-register.php:172
 msgid "Click here"
 msgstr ""
 
-#: inc/settings-register.php:168
+#: inc/settings-register.php:172
 msgid ""
-"to display more tools and options. Note: these options will continue to work "
-"even when hidden on this page."
+"to display more tools and options. Note: these options remain in effect even "
+"when hidden on this page."
 msgstr ""
 
-#: inc/settings-register.php:234
+#: inc/settings-register.php:238
 msgid "Please give a 5-star rating! A huge THANK YOU for your support!"
 msgstr ""
 
@@ -267,7 +274,7 @@ msgid "(Classic)"
 msgstr ""
 
 #: inc/plugin-features.php:84
-msgid "Block Editor"
+msgid "Block Edit"
 msgstr ""
 
 #: inc/plugin-features.php:86
@@ -275,11 +282,11 @@ msgstr ""
 msgid "Edit &#8220;%s&#8221; in the Block Editor"
 msgstr ""
 
-#: inc/plugin-features.php:96
-msgid "Classic Editor"
+#: inc/plugin-features.php:94
+msgid "Classic Edit"
 msgstr ""
 
-#: inc/plugin-features.php:98
+#: inc/plugin-features.php:96
 #, php-format
 msgid "Edit &#8220;%s&#8221; in the Classic Editor"
 msgstr ""

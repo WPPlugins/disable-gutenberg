@@ -52,14 +52,15 @@ function disable_gutenberg_register_settings() {
 	add_settings_field('whitelist-slug',  __('Whitelist Post Slugs',  'disable-gutenberg'), 'disable_gutenberg_callback_text', 'disable_gutenberg_options', 'settings_6', array('id' => 'whitelist-slug',  'label' => esc_html__('Post slugs that always should use the Block Editor',  'disable-gutenberg')));
 	add_settings_field('whitelist-title', __('Whitelist Post Titles', 'disable-gutenberg'), 'disable_gutenberg_callback_text', 'disable_gutenberg_options', 'settings_6', array('id' => 'whitelist-title', 'label' => esc_html__('Post titles that always should use the Block Editor', 'disable-gutenberg')));
 	
-	add_settings_field('disable-nag',   __('Disable Nag',             'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'disable-nag',   'label' => esc_html__('Disable "Try Gutenberg" nag', 'disable-gutenberg')));
-	add_settings_field('whitelist',     __('Whitelist',               'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'whitelist',     'label' => esc_html__('Display Whitelist settings', 'disable-gutenberg')));
-	add_settings_field('hide-menu',     __('Plugin Menu Item',        'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'hide-menu',     'label' => esc_html__('Hide this plugin&rsquo;s menu item', 'disable-gutenberg')));
-	add_settings_field('hide-gut',      __('Gutenberg Menu Item',     'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'hide-gut',      'label' => esc_html__('Hide Gutenberg plugin&rsquo;s menu item (for WP &lt; 5.0)', 'disable-gutenberg')));
-	add_settings_field('disable-links', __('Disable "Classic" Links', 'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'disable-links', 'label' => esc_html__('Disable "Add New (Classic)" menu link and "Classic Editor" edit link', 'disable-gutenberg')));
-	add_settings_field('acf-enable',    __('ACF Support',             'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'acf-enable',    'label' => esc_html__('Enable Custom Fields Meta Box (ACF disables by default),', 'disable-gutenberg') .' <a target="_blank" rel="noopener noreferrer" href="https://m0n.co/acf">'. esc_html__('learn more', 'disable-gutenberg') .'</a>'));
-	add_settings_field('reset_options', __('Reset Options',           'disable-gutenberg'), 'disable_gutenberg_callback_reset',    'disable_gutenberg_options', 'settings_7', array('id' => 'reset_options', 'label' => esc_html__('Restore default plugin options', 'disable-gutenberg')));
-	add_settings_field('rate_plugin',   __('Rate Plugin',             'disable-gutenberg'), 'disable_gutenberg_callback_rate',     'disable_gutenberg_options', 'settings_7', array('id' => 'rate_plugin',   'label' => esc_html__('Show support with a 5-star rating&nbsp;&raquo;', 'disable-gutenberg')));
+	add_settings_field('disable-nag',   __('Disable Nag',         'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'disable-nag',   'label' => esc_html__('Disable "Try Gutenberg" nag', 'disable-gutenberg')));
+	add_settings_field('styles-enable', __('Enable Frontend',     'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'styles-enable', 'label' => esc_html__('Enable frontend Gutenberg styles', 'disable-gutenberg')));
+	add_settings_field('whitelist',     __('Whitelist Options',   'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'whitelist',     'label' => esc_html__('Display Whitelist settings', 'disable-gutenberg')));
+	add_settings_field('hide-menu',     __('Plugin Menu Item',    'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'hide-menu',     'label' => esc_html__('Hide this plugin&rsquo;s menu item', 'disable-gutenberg')));
+	add_settings_field('hide-gut',      __('Gutenberg Menu Item', 'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'hide-gut',      'label' => esc_html__('Hide Gutenberg plugin&rsquo;s menu item (for WP &lt; 5.0)', 'disable-gutenberg')));
+	add_settings_field('links-enable',  __('Display Edit Links',  'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'links-enable',  'label' => esc_html__('Display "Add New (Classic)" menu link and Classic/Block edit links', 'disable-gutenberg')));
+	add_settings_field('acf-enable',    __('ACF Support',         'disable-gutenberg'), 'disable_gutenberg_callback_checkbox', 'disable_gutenberg_options', 'settings_7', array('id' => 'acf-enable',    'label' => esc_html__('Enable Custom Fields Meta Box (ACF disables by default),', 'disable-gutenberg') .' <a target="_blank" rel="noopener noreferrer" href="https://m0n.co/acf">'. esc_html__('learn more', 'disable-gutenberg') .'</a>'));
+	add_settings_field('reset_options', __('Reset Options',       'disable-gutenberg'), 'disable_gutenberg_callback_reset',    'disable_gutenberg_options', 'settings_7', array('id' => 'reset_options', 'label' => esc_html__('Restore default plugin options', 'disable-gutenberg')));
+	add_settings_field('rate_plugin',   __('Rate Plugin',         'disable-gutenberg'), 'disable_gutenberg_callback_rate',     'disable_gutenberg_options', 'settings_7', array('id' => 'rate_plugin',   'label' => esc_html__('Show support with a 5-star rating&nbsp;&raquo;', 'disable-gutenberg')));
 	
 }
 
@@ -108,6 +109,9 @@ function disable_gutenberg_validate_options($input) {
 	if (!isset($input['disable-nag'])) $input['disable-nag'] = null;
 	$input['disable-nag'] = ($input['disable-nag'] == 1 ? 1 : 0);
 	
+	if (!isset($input['styles-enable'])) $input['styles-enable'] = null;
+	$input['styles-enable'] = ($input['styles-enable'] == 1 ? 1 : 0);
+	
 	if (!isset($input['whitelist'])) $input['whitelist'] = null;
 	$input['whitelist'] = ($input['whitelist'] == 1 ? 1 : 0);
 	
@@ -117,8 +121,8 @@ function disable_gutenberg_validate_options($input) {
 	if (!isset($input['hide-gut'])) $input['hide-gut'] = null;
 	$input['hide-gut'] = ($input['hide-gut'] == 1 ? 1 : 0);
 	
-	if (!isset($input['disable-links'])) $input['disable-links'] = null;
-	$input['disable-links'] = ($input['disable-links'] == 1 ? 1 : 0);
+	if (!isset($input['links-enable'])) $input['links-enable'] = null;
+	$input['links-enable'] = ($input['links-enable'] == 1 ? 1 : 0);
 	
 	if (!isset($input['acf-enable'])) $input['acf-enable'] = null;
 	$input['acf-enable'] = ($input['acf-enable'] == 1 ? 1 : 0);
@@ -165,7 +169,7 @@ function disable_gutenberg_settings_section_6() {
 
 function disable_gutenberg_settings_section_7() {
 	
-	echo '<p class="g7g-display"><a class="g7g-toggle" href="#more-tools" title="'. esc_attr__('Toggle More Tools', 'disable-gutenberg') .'">'. esc_html__('Click here', 'disable-gutenberg') .'</a> '. esc_html__('to display more tools and options. Note: these options will continue to work even when hidden on this page.', 'disable-gutenberg') .'</p>';
+	echo '<p class="g7g-display"><a class="g7g-toggle" href="#more-tools" title="'. esc_attr__('Toggle More Tools', 'disable-gutenberg') .'">'. esc_html__('Click here', 'disable-gutenberg') .'</a> '. esc_html__('to display more tools and options. Note: these options remain in effect even when hidden on this page.', 'disable-gutenberg') .'</p>';
 	
 }
 

@@ -97,12 +97,14 @@ function disable_gutenberg_toggle_more($) {
 	var row4  = table.find('tr:nth-child(4)');
 	var row5  = table.find('tr:nth-child(5)');
 	var row6  = table.find('tr:nth-child(6)');
+	var row7  = table.find('tr:nth-child(7)');
 	
 	$(row2).hide();
 	$(row3).hide();
 	$(row4).hide();
 	$(row5).hide();
 	$(row6).hide();
+	$(row7).hide();
 	
 	$('.g7g-toggle').click(function(e) {
 		e.preventDefault();
@@ -111,6 +113,7 @@ function disable_gutenberg_toggle_more($) {
 		$(row4).slideToggle();
 		$(row5).slideToggle();
 		$(row6).slideToggle();
+		$(row7).slideToggle();
 		return false;
 	});
 	
