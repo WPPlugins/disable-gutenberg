@@ -9,9 +9,9 @@ Author URI: https://plugin-planet.com/
 Donate link: https://monzillamedia.com/donate.html
 Contributors: specialk
 Requires at least: 4.9
-Tested up to: 5.0
-Stable tag: 1.5.2
-Version: 1.5.2
+Tested up to: 5.1
+Stable tag: 1.6
+Version: 1.6
 Requires PHP: 5.2.4
 Text Domain: disable-gutenberg
 Domain Path: /languages
@@ -261,6 +261,10 @@ Version 1.5 brings some great new features and improvements. Note that better Mu
 
 Cheers and Happy Holidays to all! :)
 
+**1.6 (2019/02/02)**
+
+* Just a version bump for compat with WP 5.1
+* Full update coming soon :)
 
 **1.5.2 (2018/12/11)**
 
