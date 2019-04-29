@@ -4,7 +4,7 @@ function disable_gutenberg_wp_enqueue_scripts() {
 	
 	global $wp_query;
 	
-	$post_id = $wp_query->post->ID;
+	$post_id = isset($wp_query->post->ID) ? $wp_query->post->ID : null;
 	
 	$options = get_option('disable_gutenberg_options');
 	
