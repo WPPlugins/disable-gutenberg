@@ -26,9 +26,103 @@ function disable_gutenberg_admin_notice() {
 			
 		}
 		
+		if (!disable_gutenberg_check_date_expired() && !disable_gutenberg_dismiss_notice_check()) {
+			
+			?>
+			
+			<div class="notice notice-success notice-lh">
+				<p>
+					<strong><?php esc_html_e('🍁 Fall Sale!', 'disable-gutenberg'); ?></strong> 
+					<?php esc_html_e('Take 25% OFF any of our', 'disable-gutenberg'); ?> 
+					<a target="_blank" rel="noopener noreferrer" href="https://plugin-planet.com/"><?php esc_html_e('Pro WordPress plugins', 'disable-gutenberg'); ?></a> 
+					<?php esc_html_e('and', 'disable-gutenberg'); ?> 
+					<a target="_blank" rel="noopener noreferrer" href="https://books.perishablepress.com/"><?php esc_html_e('books', 'disable-gutenberg'); ?></a>. 
+					<?php esc_html_e('Apply code', 'disable-gutenberg'); ?> <code>FALL2026</code> <?php esc_html_e('at checkout. Sale ends 12/20/2026.', 'disable-gutenberg'); ?> 
+					<?php echo disable_gutenberg_dismiss_notice_link(); ?>
+				</p>
+			</div>
+			
+			<?php
+			
+		}
+		
 	}
 	
 }
+
+//
+
+function disable_gutenberg_dismiss_notice_activate() {
+	
+	delete_option('disable-gutenberg-dismiss-notice');
+	
+}
+
+function disable_gutenberg_dismiss_notice_version() {
+	
+	$version_current = DISABLE_GUTENBERG_VERSION;
+	
+	$version_previous = get_option('disable-gutenberg-dismiss-notice');
+	
+	$version_previous = ($version_previous) ? $version_previous : $version_current;
+	
+	if (version_compare($version_current, $version_previous, '>')) {
+		
+		delete_option('disable-gutenberg-dismiss-notice');
+		
+	}
+	
+}
+
+function disable_gutenberg_dismiss_notice_check() {
+	
+	$check = get_option('disable-gutenberg-dismiss-notice');
+	
+	return ($check) ? true : false;
+	
+}
+
+function disable_gutenberg_dismiss_notice_save() {
+	
+	if (isset($_GET['dismiss-notice-verify']) && wp_verify_nonce($_GET['dismiss-notice-verify'], 'disable_gutenberg_dismiss_notice')) {
+		
+		if (!current_user_can('manage_options')) exit;
+		
+		$result = update_option('disable-gutenberg-dismiss-notice', DISABLE_GUTENBERG_VERSION, false);
+		
+		$result = $result ? 'true' : 'false';
+		
+		$location = admin_url('options-general.php?page=disable-gutenberg&dismiss-notice='. $result);
+		
+		 wp_safe_redirect($location);
+		
+		exit;
+		
+	}
+	
+}
+
+function disable_gutenberg_dismiss_notice_link() {
+	
+	$nonce = wp_create_nonce('disable_gutenberg_dismiss_notice');
+	
+	$href  = add_query_arg(array('dismiss-notice-verify' => $nonce), admin_url('options-general.php?page=disable-gutenberg'));
+	
+	$label = esc_html__('Dismiss', 'disable-gutenberg');
+	
+	return '<a class="disable-gutenberg-dismiss-notice" href="'. esc_url($href) .'">'. esc_html($label) .'</a>';
+	
+}
+
+function disable_gutenberg_check_date_expired() {
+	
+	$expires = apply_filters('disable_gutenberg_check_date_expired', '2026-12-20');
+	
+	return (new DateTime() > new DateTime($expires)) ? true : false;
+	
+}
+
+//
 
 function disable_gutenberg_reset_options() {
 	
@@ -36,15 +130,17 @@ function disable_gutenberg_reset_options() {
 		
 		if (!current_user_can('manage_options')) exit;
 		
+		$dismiss_delete = delete_option('disable-gutenberg-dismiss-notice');
+		
 		$options_delete = delete_option('disable_gutenberg_options');
 		
 		$result = 'false';
 		
-		if ($options_delete) $result = 'true';
+		if ($dismiss_delete || $options_delete) $result = 'true';
 		
 		$location = admin_url('options-general.php?page=disable-gutenberg&reset-options='. $result);
 		
-		wp_redirect($location);
+		 wp_safe_redirect($location);
 		
 		exit;
 		
